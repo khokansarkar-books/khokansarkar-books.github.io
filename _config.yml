@@ -1,0 +1,19 @@
+title: Khokan Sarkar Books
+tagline: Practical notes on data engineering, cloud and AI
+description: Short, practical posts on Databricks, data engineering and AI agents by Khokan Sarkar, author of technical books for engineers and architects.
+url: https://khokansarkar-books.github.io
+baseurl: ""
+lang: en-GB
+author:
+  name: Khokan Sarkar
+logo: /assets/images/logo.png
+timezone: Asia/Kolkata
+permalink: /:title/
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}
+exclude: [README.md, tools]

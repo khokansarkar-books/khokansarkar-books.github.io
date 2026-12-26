@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<h1>{{ site.tagline }}</h1>
+<p class="lead">Short posts on real problems, by Khokan Sarkar.</p>
+<ul class="posts">{% for post in site.posts %}
+<li><p class="meta">{{ post.date | date: "%-d %B %Y" }}{% if post.topic %} · {{ post.topic }}{% endif %}</p>
+<h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.description }}</p></li>{% endfor %}
+</ul>

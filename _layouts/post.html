@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article>
+<p class="meta">{{ page.date | date: "%-d %B %Y" }}{% if page.topic %} · {{ page.topic }}{% endif %}</p>
+<h1>{{ page.title }}</h1>
+<p class="lead">{{ page.description }}</p>
+{{ content }}
+</article>
+{% if page.book %}<aside class="book">
+<img src="{{ page.book.cover }}" alt="Cover of {{ page.book.title }}" width="110">
+<div><p><b>Go deeper</b></p><p>{{ page.book.text }}</p>
+<p><a href="{{ page.book.amazon }}">{{ page.book.title }} on Amazon</a><br><a href="{{ page.book.code }}">Free companion code on GitHub</a></p></div>
+</aside>{% endif %}

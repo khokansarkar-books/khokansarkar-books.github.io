@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+{% feed_meta %}
+<link rel="icon" href="{{ '/assets/images/logo.png' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="40" height="40">Khokan Sarkar Books</a>
+<nav><a href="{{ '/' | relative_url }}">Posts</a><a href="{{ '/about/' | relative_url }}">About</a><a href="https://github.com/khokansarkar-books">Book code</a></nav>
+</div></header>
+<main class="wrap">{{ content }}</main>
+<footer class="wrap"><p>© {{ site.time | date: "%Y" }} Khokan Sarkar. <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
+<p>Product names are trademarks of their owners. This is an independent site, not affiliated with or endorsed by those companies.</p></footer>
+</body>
+</html>
