@@ -50,7 +50,7 @@ LEFT JOIN daily_sales s ON s.sale_date = c.day;
 
 This returns 7 days, 48 units and 6.9.
 
-Look at the `coalesce`. Without it, the empty days have a missing value, and `avg` ignores missing values. You would get 12.0 again, from a query that looks as if it had solved the problem. I tried it, and it does.
+Look at the `coalesce`. Without it, the empty days have a missing value, and `avg` [ignores missing values](https://spark.apache.org/docs/latest/sql-ref-null-semantics.html). You would get 12.0 again, from a query that looks as if it had solved the problem. I tried it, and it does.
 
 ## The filter that takes them away again
 

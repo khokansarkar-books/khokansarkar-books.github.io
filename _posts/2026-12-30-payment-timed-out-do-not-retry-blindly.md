@@ -78,7 +78,7 @@ And never let the language model write the key. It may word it differently the s
 
 ## If the service has no keys
 
-Many payment providers support a key like this. Older internal systems often don't. Then you have to ask before you act:
+Many payment providers support a key like this. Stripe, for example, calls it an [idempotency key](https://docs.stripe.com/api/idempotent_requests). Older internal systems often don't. Then you have to ask before you act:
 
 1. Write down "refund A-1007: started" before the call.
 2. After a timeout, mark it as **unknown**. Don't mark it as failed.

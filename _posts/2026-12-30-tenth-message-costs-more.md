@@ -60,7 +60,7 @@ So start there:
 1. **Return less from your tools.** Send the five fields that the agent needs, not the whole record. This is usually the biggest saving, and it often improves the answers, because there is less to get lost in.
 2. **Drop old tool results.** Once the agent has answered, it rarely needs the raw data again. Keep the answer and remove the data.
 3. **Shorten old messages.** Keep the last few exchanges as they are, and replace the earlier ones with a short summary.
-4. **Check for prompt caching.** Many model providers charge less for text at the start of a prompt that they have just seen. It works only if the start doesn't change, so put fixed instructions first and things like today's date last.
+4. **Check for prompt caching.** Many model providers, such as [OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching) and [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), charge less for text at the start of a prompt that they have just seen. It works only if the start doesn't change, so put fixed instructions first and things like today's date last.
 
 ## What not to lose
 

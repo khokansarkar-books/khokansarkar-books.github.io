@@ -31,7 +31,7 @@ There is only one order. The customer still sees "Something went wrong".
 
 I ran that statement twice in PostgreSQL 16. The first time it returned `order_id = 1`. The second time it returned no rows at all.
 
-It makes sense once you know it. `RETURNING` gives you the rows that the statement wrote, and the second one wrote none. But the app was written for one row. It gets an empty list, raises an error, and tells the customer that the order failed. The customer orders again, with a new key.
+It makes sense once you know it. `RETURNING` [gives you the rows that the statement wrote](https://www.postgresql.org/docs/current/sql-insert.html), and the second one wrote none. But the app was written for one row. It gets an empty list, raises an error, and tells the customer that the order failed. The customer orders again, with a new key.
 
 So the protection against double orders has caused a double order.
 
@@ -81,9 +81,22 @@ def checkout(connection, key, amount):
     return row[0]
 ```
 
-At Postgres's default isolation level, `READ COMMITTED`, the second statement gets a new snapshot, so it sees the row that the other request has just committed. I repeated the test with two connections, and the lookup found the order.
+At Postgres's default isolation level, `READ COMMITTED`, [each statement gets a new snapshot](https://www.postgresql.org/docs/current/transaction-iso.html), so it sees the row that the other request has just committed. I repeated the test with two connections, and the lookup found the order.
 
 If your app uses `REPEATABLE READ`, the snapshot belongs to the whole transaction. In that case, run the lookup in a new transaction.
+
+## On PostgreSQL 19
+
+Version 19 has [an option for exactly this case](https://www.postgresql.org/docs/current/sql-insert.html). It returns the row that is already there:
+
+```sql
+INSERT INTO checkouts (checkout_key, amount)
+VALUES ('k-81', 49.00)
+ON CONFLICT (checkout_key) DO SELECT
+RETURNING order_id;
+```
+
+According to the documentation, it also waits for the other request to commit. I haven't tested it. On older versions, use the two statements above.
 
 ## Why not DO UPDATE?
 
@@ -97,4 +110,4 @@ Return the stored amount as well, and compare it. If the two differ, refuse the 
 
 ## Don't expect numbers without gaps
 
-If you try this, you will notice that the next new order may skip a number. A failed insert can use one up. That is normal in Postgres, and `order_id` only promises to be unique. If the law in your country requires invoices without gaps, number them in a separate step.
+If you try this, you will notice that the next new order may skip a number. A failed insert can use one up. That is [normal in Postgres](https://www.postgresql.org/docs/current/sql-createsequence.html), and `order_id` only promises to be unique. If the law in your country requires invoices without gaps, number them in a separate step.

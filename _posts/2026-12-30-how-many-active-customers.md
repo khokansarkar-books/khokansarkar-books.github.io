@@ -72,7 +72,7 @@ Write the owner next to it as well. Somebody must be able to say yes when the ru
 
 ## Then give it to Genie
 
-Put the rule where it runs, and not only where it is described. A measure in a metric view, or a named SQL expression in the Genie Agent, means that "active customers" always uses the same condition. Add a comment to `account_status` too, saying that it is the state of the login and not the definition of an active customer.
+Put the rule where it runs, and not only where it is described. A measure in a [metric view](https://docs.databricks.com/aws/en/uc-semantics/metric-views/), or a named [SQL expression](https://docs.databricks.com/aws/en/genie-agents/tune-quality) in the Genie Agent, means that "active customers" always uses the same condition. Add a comment to `account_status` too, saying that it is the state of the login and not the definition of an active customer.
 
 Now test it. Ask your question in three ways: "active customers", "current customers" and "how many live accounts have we got?" All three should give the same number.
 

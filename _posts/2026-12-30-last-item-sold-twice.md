@@ -46,7 +46,7 @@ RETURNING on_hand;
 
 Two things are different. The new value is calculated from the row as it is **now**, and not from a number that your app read earlier. And the condition is tested on the same row, at the same moment.
 
-I ran the test again. The first connection got one row back, with `on_hand = 0`. The second waited until the first had committed, checked the condition again, and got no rows.
+I ran the test again. The first connection got one row back, with `on_hand = 0`. The second waited until the first had committed, [checked the condition again](https://www.postgresql.org/docs/current/transaction-iso.html), and got no rows.
 
 So the app has a simple rule: one row means sold, and no row means sorry. Remember to check it. An `UPDATE` that changes nothing isn't an error, and an app that ignores this will confirm the order anyway.
 
@@ -72,7 +72,7 @@ UPDATE stock SET on_hand = on_hand - 1 WHERE sku = 'MUG';
 COMMIT;
 ```
 
-`FOR UPDATE` makes the second customer wait at the `SELECT`. Two warnings go with it:
+[`FOR UPDATE`](https://www.postgresql.org/docs/current/explicit-locking.html) makes the second customer wait at the `SELECT`. Two warnings go with it:
 
 - **Be quick.** Everybody who wants a mug is waiting. Never call a payment service or an AI model while you hold the lock.
 - **Use the same order.** If one basket locks the mug and then the plate, and another locks the plate and then the mug, they can block each other. Sort the items by their code before you lock them.

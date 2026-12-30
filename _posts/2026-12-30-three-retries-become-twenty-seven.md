@@ -70,7 +70,7 @@ Choose one place that retries, and switch it off in the others. The best place i
 
 The layers above should get a clear answer: it worked, it failed, or it is unknown. They can then decide what to do, and trying again is only one of the options.
 
-Look at the defaults. Many client libraries retry without being asked. Search the documentation of each one for "max retries".
+Look at the defaults. Many client libraries retry without being asked. The AWS libraries, for example, make [three attempts by default](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html) for most services. Search the documentation of each one for "max retries".
 
 ## Set a time limit for the whole question
 

@@ -87,11 +87,11 @@ The result is 4 orders and 530.
 
 "Newest" is a business decision, not a technical one. If a sale should stay with the city where the customer lived at the time, you need the dates in the join condition.
 
-And if you only want orders whose customer exists, you don't need the customer's columns at all. A `LEFT SEMI JOIN` never repeats a row from the left table.
+And if you only want orders whose customer exists, you don't need the customer's columns at all. A [`LEFT SEMI JOIN`](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join) never repeats a row from the left table.
 
 ## Stop it from coming back
 
-Add one check to the job, before the join runs:
+Add one check to the job, before the join runs. [`assert_true`](https://docs.databricks.com/aws/en/sql/language-manual/functions/assert_true) raises an error if the condition is false:
 
 ```sql
 SELECT assert_true(
@@ -101,7 +101,7 @@ SELECT assert_true(
 FROM customers;
 ```
 
-With the data above, this fails with your message, and the wrong number never reaches the report. It also fails if a key is `NULL`, because `count(DISTINCT ...)` ignores nulls. For a key column, that is what you want.
+With the data above, this fails with your message, and the wrong number never reaches the report. It also fails if a key is `NULL`, because `count(DISTINCT ...)` [ignores nulls](https://spark.apache.org/docs/latest/sql-ref-null-semantics.html). For a key column, that is what you want.
 
 ## How an exam might ask it
 
