@@ -7,12 +7,7 @@ image:
   width: 1200
   height: 630
   alt: "The audit task that hides your failed Databricks job"
-book:
-  title: Mastering Databricks Lakeflow
-  text: "Build one complete data platform with ingestion, pipelines, jobs, tests and monitoring."
-  amazon: https://www.amazon.com/dp/B0GZ46MK6C
-  code: https://github.com/khokansarkar-books/databricks-lakeflow-book
-  cover: https://raw.githubusercontent.com/khokansarkar-books/databricks-lakeflow-book/main/docs/images/cover.jpg
+book: databricks-lakeflow
 ---
 
 Recording every job run in an audit table is good practice. So you add one last task, set it to run whatever happens, and let it write a row with the result.

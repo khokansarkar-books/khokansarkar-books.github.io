@@ -1,9 +1,22 @@
 ---
 layout: default
+wide: true
 ---
-<h1>{{ site.tagline }}</h1>
-<p class="lead">Short posts on real problems, by Khokan Sarkar.</p>
-<ul class="posts">{% for post in site.posts %}
-<li><p class="meta">{{ post.date | date: "%-d %B %Y" }}{% if post.topic %} · {{ post.topic }}{% endif %}</p>
-<h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.description }}</p></li>{% endfor %}
-</ul>
+{% assign all_series = site.series | sort: "order" %}
+<section class="intro">
+<div><h1>{{ site.tagline }}</h1>
+<p class="lead">{{ site.books | size }} books by Khokan Sarkar, with short posts on the real problems behind them. Pick a book to see its posts.</p></div>
+<div class="latest"><h2>Latest posts</h2><ul>{% for p in site.posts limit: 3 %}{% assign b = site.books | where: "slug", p.book | first %}{% assign s = site.series | where: "slug", b.series | first %}<li style="--c:{{ s.color | default: '#55676E' }}"><a href="{{ p.url | relative_url }}">{{ p.title }}</a><span>{{ b.title }}</span></li>{% endfor %}</ul><p><a href="{{ '/blog/' | relative_url }}">All posts</a></p></div>
+</section>
+<div class="tools" data-filter="library" hidden>
+<label class="search"><span>Search books and posts</span><input type="search" id="q" placeholder="Try “streaming” or “governance”" autocomplete="off"></label>
+<div class="chips" role="group" aria-label="Show a series"><button type="button" data-series="" aria-pressed="true">All series</button>{% for s in all_series %}<button type="button" data-series="{{ s.slug }}" aria-pressed="false" style="--c:{{ s.color }}">{{ s.short }}</button>{% endfor %}</div>
+<p class="status" role="status"></p>
+</div>
+<div id="library">{% for s in all_series %}
+<section class="case" data-series="{{ s.slug }}" style="--c:{{ s.color }}">
+<div class="case-head"><h2><a href="{{ s.url | relative_url }}">{{ s.title }}</a></h2><p>{{ s.description }}</p></div>
+<div class="case-books">{% include shelf.html series=s %}</div>
+</section>{% endfor %}
+</div>
+<p class="none" hidden>Nothing matches that search. <button type="button" class="reset">Show every book</button></p>

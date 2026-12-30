@@ -9,6 +9,9 @@ author:
 logo: /assets/images/logo.png
 timezone: Asia/Kolkata
 permalink: /:title/
+collections:
+  series: {output: true, permalink: "/series/:name/"}
+  books: {output: true, permalink: "/books/:name/"}
 plugins:
   - jekyll-seo-tag
   - jekyll-feed
@@ -16,4 +19,8 @@ plugins:
 defaults:
   - scope: {path: "", type: posts}
     values: {layout: post}
+  - scope: {path: "", type: series}
+    values: {layout: series}
+  - scope: {path: "", type: books}
+    values: {layout: book}
 exclude: [README.md, tools]

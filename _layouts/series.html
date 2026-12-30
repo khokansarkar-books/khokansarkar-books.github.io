@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{% assign shelf_books = site.books | where: "series", page.slug | sort: "order" %}
+<div class="series-page" style="--c:{{ page.color }}">
+<p class="crumbs"><a href="{{ '/' | relative_url }}">All books</a></p>
+<h1>{{ page.title }}</h1>
+<p class="lead">{{ page.description }}</p>
+{% for b in shelf_books %}{% assign bp = site.posts | where: "book", b.slug %}
+<section class="row"><a class="cover" href="{{ b.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ b.cover | relative_url }}" alt="" width="360" height="576" loading="lazy"></a>
+<div><h2><a href="{{ b.url | relative_url }}">{{ b.title }}</a></h2><p class="sub">{{ b.subtitle }}</p><p>{{ b.description }}</p></div>
+<div class="row-posts">{% if bp.size > 0 %}<h3>Posts</h3><ul>{% for p in bp limit: 4 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>{% endif %}</div>
+</section>{% endfor %}
+</div>

@@ -1,0 +1,4 @@
+{% assign b = site.books | where: "slug", include.post.book | first %}{% assign s = site.series | where: "slug", b.series | first %}<li class="post-item" style="--c:{{ s.color | default: '#55676E' }}" data-series="{{ b.series }}" data-text="{{ include.post.title | append: ' ' | append: include.post.description | append: ' ' | append: include.post.topic | append: ' ' | append: b.title | downcase | escape }}{% if include.full %} {{ include.post.content | strip_html | normalize_whitespace | downcase | escape }}{% endif %}">
+<p class="meta">{{ include.post.date | date: "%-d %B %Y" }}{% if b and include.hide_book != true %}, from <a href="{{ b.url | relative_url }}">{{ b.title }}</a>{% endif %}</p>
+<h3><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h3>
+<p>{{ include.post.description }}</p></li>

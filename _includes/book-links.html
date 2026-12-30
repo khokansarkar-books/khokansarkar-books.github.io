@@ -1,0 +1,1 @@
+<p class="links">{% for f in include.book.formats %}<a class="btn{% if forloop.first %} main{% endif %}" href="{{ f.url }}">{{ f.name }} on Amazon</a>{% endfor %}<a class="btn" href="{{ include.book.code }}">Free code on GitHub</a></p>
