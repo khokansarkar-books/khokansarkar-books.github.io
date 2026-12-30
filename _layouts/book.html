@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{% assign s = site.series | where: "slug", page.series | first %}{% assign bp = site.posts | where: "book", page.slug %}{% assign shelf_books = site.books | where: "series", page.series | sort: "order" %}
+<div class="book-page" style="--c:{{ s.color }}">
+<p class="crumbs"><a href="{{ '/' | relative_url }}">All books</a> / <a href="{{ s.url | relative_url }}">{{ s.title }}</a></p>
+<div class="book-top">
+<img class="big" src="{{ page.cover | relative_url }}" alt="Cover of {{ page.title | escape }}" width="360">
+<div><h1>{{ page.title }}</h1>
+<p class="lead">{{ page.subtitle }}</p>
+<p>{{ page.description }}</p>
+{% include book-links.html book=page %}
+<h2>What is inside</h2>
+<ul>{% for l in page.learn %}<li>{{ l }}</li>{% endfor %}</ul>
+{{ content }}</div>
+</div>
+<section id="posts"><h2>Posts from this book</h2>
+{% if bp.size > 0 %}<ul class="posts">{% for p in bp %}{% include post-item.html post=p hide_book=true %}{% endfor %}</ul>{% else %}<p>No posts for this book yet. See <a href="{{ '/blog/' | relative_url }}">posts from the other books</a>, or follow the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>{% endif %}
+</section>
+<section><h2>More in this series</h2>
+<ul class="shelf small">{% for b in shelf_books %}{% if b.slug != page.slug %}<li class="vol"><a href="{{ b.url | relative_url }}"><span class="cover"><img src="{{ b.cover | relative_url }}" alt="" width="360" height="576" loading="lazy"></span><span class="name">{{ b.title }}</span></a></li>{% endif %}{% endfor %}<li class="rest" aria-hidden="true"></li></ul>
+</section>
+</div>

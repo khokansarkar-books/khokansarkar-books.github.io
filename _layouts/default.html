@@ -7,14 +7,19 @@
 {% feed_meta %}
 <link rel="icon" href="{{ '/assets/images/logo.png' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
 </head>
 <body>
-<header class="site"><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wide">
 <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="40" height="40">Khokan Sarkar Books</a>
-<nav><a href="{{ '/' | relative_url }}">Posts</a><a href="{{ '/about/' | relative_url }}">About</a><a href="https://github.com/khokansarkar-books">Book code</a></nav>
+<nav aria-label="Main"><a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.collection == 'books' or page.collection == 'series' %} aria-current="true"{% endif %}>Books</a><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.collection == 'posts' %} aria-current="true"{% endif %}>Blog</a><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="true"{% endif %}>About</a><a href="https://github.com/khokansarkar-books">Book code</a></nav>
 </div></header>
-<main class="wrap">{{ content }}</main>
-<footer class="wrap"><p>© {{ site.time | date: "%Y" }} Khokan Sarkar. <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
-<p>Product names are trademarks of their owners. This is an independent site, not affiliated with or endorsed by those companies.</p></footer>
+<main id="main" class="{% if page.wide or page.collection == 'books' or page.collection == 'series' %}wide{% else %}wrap{% endif %}">{{ content }}</main>
+<footer class="site"><div class="wide">
+<ul>{% assign all_series = site.series | sort: "order" %}{% for s in all_series %}<li><a href="{{ s.url | relative_url }}">{{ s.short }}</a></li>{% endfor %}</ul>
+<p>© {{ site.time | date: "%Y" }} Khokan Sarkar. <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
+<p>Product names are trademarks of their owners. This is an independent site, not affiliated with or endorsed by those companies.</p>
+</div></footer>
 </body>
 </html>

@@ -1,0 +1,16 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+description: Short, practical posts on real data engineering, cloud and AI problems, grouped by book series.
+---
+{% assign all_series = site.series | sort: "order" %}
+<h1>Blog</h1>
+<p class="lead">One real problem per post, with the fix and how to check it.</p>
+<div class="tools" data-filter="posts" hidden>
+<label class="search"><span>Search posts</span><input type="search" id="q" placeholder="Try “CSV” or “alerts”" autocomplete="off"></label>
+<div class="chips" role="group" aria-label="Show a series"><button type="button" data-series="" aria-pressed="true">All posts</button>{% for s in all_series %}<button type="button" data-series="{{ s.slug }}" aria-pressed="false" style="--c:{{ s.color }}">{{ s.short }}</button>{% endfor %}</div>
+<p class="status" role="status"></p>
+</div>
+<ul class="posts" id="posts">{% for post in site.posts %}{% include post-item.html post=post full=true %}{% endfor %}</ul>
+<p class="none" hidden>No posts match. <button type="button" class="reset">Show every post</button></p>
