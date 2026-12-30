@@ -58,7 +58,7 @@ WITH RECURSIVE ring(claim_id) AS (
 SELECT DISTINCT claim_id FROM ring;
 ```
 
-It failed after a million rows with `RECURSION_ROW_LIMIT_EXCEEDED`. From C1 it goes to C2, from C2 back to C1, and round again. Links go both ways, so every link is already a circle.
+It failed after a million rows with `RECURSION_ROW_LIMIT_EXCEEDED`. Databricks documents [the same limit](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-cte). From C1 it goes to C2, from C2 back to C1, and round again. Links go both ways, so every link is already a circle.
 
 The `DISTINCT` doesn't help. It runs at the end, and there is no end.
 

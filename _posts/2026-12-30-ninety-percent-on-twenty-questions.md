@@ -18,7 +18,7 @@ A more careful slide would say "somewhere between 70% and 97%". That isn't pessi
 
 Your 20 questions are a small sample of everything customers will ask. With another 20, the agent might have got 16 right, or 20. The score moves because of the questions you happened to choose.
 
-A confidence interval puts a number on that. This version, called the Wilson interval, works well for small tests:
+A confidence interval puts a number on that. This version, called the [Wilson interval](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm), works well for small tests:
 
 ```python
 from math import sqrt

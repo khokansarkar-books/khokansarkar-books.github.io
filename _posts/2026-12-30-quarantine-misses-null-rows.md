@@ -42,7 +42,7 @@ Payments 3 and 5 are in neither.
 
 ## Where they went
 
-In SQL, a comparison with a missing value isn't true or false. It is unknown. The opposite of unknown is still unknown, and `WHERE` keeps only rows that are true.
+In SQL, a comparison with a missing value isn't true or false. [It is unknown](https://spark.apache.org/docs/latest/sql-ref-null-semantics.html). The opposite of unknown is still unknown, and `WHERE` keeps only rows that are true.
 
 So for payment 3, both queries give the same answer: "I don't know". Both leave it out.
 
