@@ -13,7 +13,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wide">
 <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="40" height="40">Khokan Sarkar Books</a>
-<nav aria-label="Main"><a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.collection == 'books' or page.collection == 'series' %} aria-current="true"{% endif %}>Books</a><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.collection == 'posts' %} aria-current="true"{% endif %}>Blog</a><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="true"{% endif %}>About</a><a href="https://github.com/khokansarkar-books">Book code</a></nav>
+<nav aria-label="Main"><a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.collection == 'books' or page.collection == 'series' %} aria-current="true"{% endif %}>Books</a><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.collection == 'posts' %} aria-current="true"{% endif %}>Blog</a><a href="{{ '/practice/' | relative_url }}"{% if page.practice %} aria-current="true"{% endif %}>Practice exams</a><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="true"{% endif %}>About</a><a href="https://github.com/khokansarkar-books">Book code</a></nav>
 </div></header>
 <main id="main" class="{% if page.wide or page.collection == 'books' or page.collection == 'series' %}wide{% else %}wrap{% endif %}">{{ content }}</main>
 <footer class="site"><div class="wide">

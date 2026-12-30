@@ -7,6 +7,7 @@ description: "The Professional exam describes a production problem and asks whic
 cover: /assets/images/books/databricks-data-engineer-professional.jpg
 image: /assets/images/books/databricks-data-engineer-professional.jpg
 code: https://github.com/khokansarkar-books/databricks-data-engineer-professional-book
+practice: /practice/databricks-data-engineer-professional/
 formats:
   - name: Kindle
     url: https://www.amazon.com/dp/B0HW61BS88

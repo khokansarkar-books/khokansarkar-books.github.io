@@ -7,6 +7,7 @@ description: "Prepare for the Associate exam by building the pipelines it asks a
 cover: /assets/images/books/databricks-data-engineer-associate.jpg
 image: /assets/images/books/databricks-data-engineer-associate.jpg
 code: https://github.com/khokansarkar-books/databricks-data-engineer-associate-book
+practice: /practice/databricks-data-engineer-associate/
 formats:
   - name: Kindle
     url: https://www.amazon.com/dp/B0HXZYB9PG
