@@ -1,0 +1,15 @@
+---
+layout: default
+wide: true
+practice: true
+title: Practice exams
+permalink: /practice/
+description: Free timed practice exams for the Databricks Data Engineer Associate and Professional certifications, with an explanation for every answer.
+---
+<h1>Practice exams</h1>
+<p class="lead">Take a timed test with the same length and topic mix as the real exam, then see why each answer is right.</p>
+{% assign exams = site.pages | where: "layout", "exam" | sort: "order" %}
+<ul class="exam-list">{% for e in exams %}{% assign b = site.books | where: "slug", e.book | first %}{% assign s = site.series | where: "slug", b.series | first %}
+<li style="--c:{{ s.color }}"><img src="{{ b.cover | relative_url }}" alt="" width="360"><div><h2><a href="{{ e.url | relative_url }}">{{ e.title }}</a></h2><p>{{ e.lead }}</p><p class="links"><a class="btn main" href="{{ e.url | relative_url }}">Open the practice exam</a></p></div></li>{% endfor %}</ul>
+<p>The questions are original and are not from the real exams. They go with the two books in <a href="{{ '/series/databricks-certification/' | relative_url }}">The Databricks Certification Series</a>.</p>
+<link rel="stylesheet" href="{{ '/assets/exam.css' | relative_url }}">

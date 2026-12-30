@@ -26,6 +26,21 @@ The site is organised as **series → book → posts**. The home page, book page
 
 Copy a file in `_series/` and change it. `color:` is used for the shelf, links and buttons, so choose one that is dark enough to read on white.
 
+## Practice exams
+
+The questions are JSON inside two JavaScript files, `assets/exams/associate.js` and `assets/exams/professional.js`. Each question looks like this:
+
+```json
+{"id": "A151", "section": 2, "topic": "COPY INTO", "question": "...", "options": ["...", "...", "...", "..."], "answer": 0, "why": "..."}
+```
+
+- `section` is the position in the `sections` list at the top of the file. `answer` is the position of the right option, from 0 to 3.
+- Put code between backticks. Options are shuffled, so never write "option A" or "the last answer".
+- Give each new question a new `id`, and do not reuse old ones. Readers' saved progress uses them.
+- When an exam changes, update `sections`, `questionsPerExam` and `minutes` in the same file, and the guide link in `practice/`.
+- Run `node tools/check-exams.js` before you open a pull request.
+- Write new questions. Do not copy them from the books or from a real exam.
+
 ## Rules
 
 - Write new text. Do not paste from the books, because KDP Select ebooks must be exclusive to Amazon.

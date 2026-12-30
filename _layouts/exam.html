@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% assign b = site.books | where: "slug", page.book | first %}{% assign s = site.series | where: "slug", b.series | first %}
+<div class="exam-page" style="--c:{{ s.color }}">
+<p class="crumbs"><a href="{{ '/practice/' | relative_url }}">Practice exams</a></p>
+<h1>{{ page.title }}</h1>
+<p class="lead">{{ page.lead }}</p>
+<div id="exam"><noscript><p>The practice exam needs JavaScript. Turn it on in your browser and reload the page.</p></noscript></div>
+<aside class="book">
+<a href="{{ b.url | relative_url }}"><img src="{{ b.cover | relative_url }}" alt="Cover of {{ b.title | escape }}" width="120"></a>
+<div><h2>{{ b.title }}</h2><p>{{ b.description }}</p>{% include book-links.html book=b %}</div>
+</aside>
+<p class="small-print">These are original practice questions, not questions from the real exam. They follow the topics and weights of the <a href="{{ page.guide }}">official exam guide</a> ({{ page.guide_date }}). Your answers stay in this browser. Databricks is a trademark of Databricks, Inc., which has not reviewed or endorsed this site. Found a mistake? <a href="https://github.com/khokansarkar-books/khokansarkar-books.github.io/issues">Tell us on GitHub</a>.</p>
+</div>
+<link rel="stylesheet" href="{{ '/assets/exam.css' | relative_url }}">
+<script src="{{ page.questions | relative_url }}"></script>
+<script src="{{ '/assets/exam.js' | relative_url }}"></script>
